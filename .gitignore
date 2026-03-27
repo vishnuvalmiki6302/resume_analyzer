@@ -1,0 +1,25 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+virenv/
+
+# Vercel
+.vercel/
+
+# Project specific
+resume-analyzer/uploads/
+resume-analyzer/backend/uploads/
+.agents/
+.agent/
+_agents/
+_agent/
+brain/
+node_modules/
+.DS_Store

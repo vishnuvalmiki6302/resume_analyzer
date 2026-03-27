@@ -1,0 +1,12 @@
+__pycache__
+uploads
+.git
+.agents
+.agent
+_agents
+_agent
+brain
+node_modules
+virenv
+venv
+.venv
