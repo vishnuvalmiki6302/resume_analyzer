@@ -16,30 +16,36 @@ def home():
 
 @app.route('/upload', methods=['POST'])
 def upload():
-    file = request.files['resume']
+    try:
+        if 'resume' not in request.files:
+            return jsonify({"error": "No file part"}), 400
+        
+        file = request.files['resume']
 
-    if file.filename == "":
-        return jsonify({"error": "No file selected"}), 400
+        if file.filename == "":
+            return jsonify({"error": "No file selected"}), 400
 
-    path = os.path.join(UPLOAD_FOLDER, file.filename)
-    file.save(path)
+        path = os.path.join(UPLOAD_FOLDER, file.filename)
+        file.save(path)
 
-    text = extract_text(path)
+        text = extract_text(path)
 
-    if text == "error":
-        return jsonify({"error": "File could not be read"}), 400
+        if text == "error":
+            return jsonify({"error": "File could not be read"}), 400
 
-    if text == "unsupported":
-        return jsonify({"error": "Unsupported file type"}), 400
+        if text == "unsupported":
+            return jsonify({"error": "Unsupported file type"}), 400
 
-    skills = extract_skills(text)
-    jobs, suggestions = match_jobs(skills)
+        skills = extract_skills(text)
+        jobs, suggestions = match_jobs(skills)
 
-    return jsonify({
-    "skills": skills,
-    "jobs": jobs,
-    "suggestions": suggestions
-})
+        return jsonify({
+            "skills": skills,
+            "jobs": jobs,
+            "suggestions": suggestions
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
