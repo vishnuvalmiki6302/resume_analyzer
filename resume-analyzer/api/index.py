@@ -10,11 +10,11 @@ CORS(app)
 UPLOAD_FOLDER = "/tmp/uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-@app.route('/')
+@app.route('/api/')
 def home():
     return "Backend is running"
 
-@app.route('/upload', methods=['POST'])
+@app.route('/api/upload', methods=['POST'])
 def upload():
     try:
         if 'resume' not in request.files:
